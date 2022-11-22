@@ -80,3 +80,10 @@ Verify that the Docker Engine installation is successful by running the hello-wo
 sudo docker run hello-world
 ```
 
+### Configure Docker Compose
+
+Pull the example script using:
+
+```bash
+git clone https://github.com/too-many-cookies/orchestration.git
+```
