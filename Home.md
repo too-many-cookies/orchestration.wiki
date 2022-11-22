@@ -28,7 +28,7 @@ A reliable internet connection and extensive enough storage to support the datab
 
 #### Software
 
-While we used Ubuntu Server 22.04 LTS for our deployment, any modern operating system that supports containerization can be used. We recommend using a Linux distribution like Ubuntu or Rocky Linux.
+While we used Ubuntu Server 22.04 LTS for our deployment, any modern operating system that supports containerization can be used. We recommend using a Linux distribution like [Ubuntu](https://ubuntu.com/) or [Rocky Linux](https://rockylinux.org/).
 
 You will also need a working installation of [Docker](https://www.docker.com/) complete with [Docker Compose](https://docs.docker.com/compose/).
 
