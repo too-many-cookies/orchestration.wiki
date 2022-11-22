@@ -18,6 +18,8 @@ This is the page you land on after logging in, otherwise known as the homepage. 
 
 ![Home Page part 2](https://user-images.githubusercontent.com/35783974/203357782-edd9962e-771c-4a32-b122-2936c2f9d56b.png)
 
+A feature we wanted to highlight is the classes tab hover. A dropdown will appear with all the classes a professor teaches and it will allow you to click on the titles of them to go to that particular class. If you just click on 'Classes', you will be taken to that page of the site and will have data shown to you for all of the classes a professor teaches in a semester.
+
 #### Classes
 
 ![Classes Overall](https://user-images.githubusercontent.com/35783974/203367902-8bc601ea-7500-4532-990e-8508d8e8cc36.png)
@@ -38,7 +40,7 @@ This page shows the number of successful and unsuccessful login attempts from st
 
 ![Feedback page](https://user-images.githubusercontent.com/35783974/203368210-7f4c170e-49b0-4c6b-9b30-0bf403d060a1.png)
 
-This is where a professor can submit feedback to the system administrator in charge of running this site for things like if any issues need to be addressed that prevent the professor from using the site properly. 
+This is where a professor can submit feedback to the system administrator running this site for things like if any issues that prevent the professor from using the site properly need to be addressed. 
 
 ### Notifications
 
