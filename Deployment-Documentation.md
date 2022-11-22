@@ -6,7 +6,6 @@ The tools and people you'll need to get started.
 
 The **systems administrator** will be responsible for creating and initializing the Docker containers and additional services. The **database administrator** will populate the database with data (classes, professors, students, etc.). The **backend developer** will configure environment variables in the Express app in order to communicate with the database. They will also be responsible for testing all API endpoints to ensure functionality. The **front-end developer** will test the individual pages of the React app to ensure proper site functionality. An **RIT ITS employee** will be required to validate all tests. 
 
-
 ### Dependencies
 
 #### Hardware
@@ -24,3 +23,7 @@ You will also need a working installation of [Docker](https://www.docker.com/) c
 Lastly, you will need a reverse proxy service to route incoming web traffic to the appropriate containers. We used [Nginx](https://nginx.org/en/), but we recommend using whatever your organization is most familiar with. 
 
 ## Installation Procedure
+
+### Docker installation
+
+A working installation of Docker and Docker compose is required for this deployment. For Ubuntu, follow the steps below. For all other operating systems, excellent installation guides can be found in Docker's official documentation for [Engine](https://docs.docker.com/engine/install/) and [Compose](https://docs.docker.com/compose/install/linux/).
