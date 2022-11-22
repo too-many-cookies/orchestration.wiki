@@ -30,7 +30,7 @@ A reliable internet connection and extensive enough storage to support the datab
 
 While we used Ubuntu Server 22.04 LTS for our deployment, any modern operating system that supports containerization can be used. We recommend using a Linux distribution like Ubuntu or Rocky Linux.
 
-You will also need a working installation of [Docker](https://www.docker.com/) complete with [Docker Compose](https://docs.docker.com/compose/)
+You will also need a working installation of [Docker](https://www.docker.com/) complete with [Docker Compose](https://docs.docker.com/compose/).
 
 Lastly, you will need a reverse proxy service to route incoming web traffic to the appropriate containers. We used [Nginx](https://nginx.org/en/), but we recommend using whatever your organization is most familiar with. 
 
