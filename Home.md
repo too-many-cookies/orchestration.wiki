@@ -22,7 +22,7 @@ The **systems administrator** will be responsible for creating and initializing 
 
 #### Hardware
 
-Our Docker-based solution is (in general) platform agnostic but does require an x86-based system. If using ARM, the component images must be recompiled to support your architecture. 
+Our Docker-based solution is (in general) platform agnostic but does require an x86-based system. If using ARM, the component images must be rebuilt to support your architecture. 
 
 A reliable internet connection and extensive enough storage to support the database container are also required to deploy this project.
 
