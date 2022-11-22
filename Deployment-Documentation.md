@@ -87,3 +87,67 @@ Pull the example script using:
 ```bash
 git clone https://github.com/too-many-cookies/orchestration.git
 ```
+
+Adjust the environment variables in each step of the `docker-compose.yml` to your preferences, being sure to pick secure passwords. Each component can be adjusted individually as shown below.
+
+Database:
+
+```yml
+
+```
+  db:
+    image: ethanrusz/tmc-database:latest
+    hostname: db
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+    volumes:
+      - data:/var/lib/mysql
+ETL:
+
+```yml
+  etl:
+    image: ethanrusz/tmc-etl:latest
+    hostname: etl
+    environment:
+      DB_USER: user
+      DB_PASS: password
+      DB_HOST: db
+      DB_NAME: operational_analytics
+      LOG_PATH: syslog
+    stdin_open: true
+    depends_on:
+      - db
+```
+
+API:
+
+```yml
+  api:
+    image: ethanrusz/tmc-api:latest
+    hostname: api
+    ports:
+      - "3001:3001"
+    environment:
+      PORT: 3001
+      USER: user
+      SQL_PASS: password
+      HOST: db
+      DB_NAME: operational_analytics
+    depends_on:
+      - db
+```
+
+Front-end:
+```yml
+  fe:
+    image: ethanrusz/tmc-front-end:latest
+    hostname: fe
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+      - API
+```
+
