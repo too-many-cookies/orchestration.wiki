@@ -239,11 +239,3 @@ docker compose down
 ```
 
 Which will leave the persistent data volume intact for the next run.
-
-### Testing tools
-
-If you wish to test the `logs` table before an ETL run we have created a tool to generate dummy student login information. It is hosted with Streamlit and available [here](https://tmc-log-writer.streamlit.app/#log-generator)
-
-![image](https://user-images.githubusercontent.com/35783974/203384839-992a1a09-647d-482a-b129-7591dd09142e.png)
-
-Importing logs this way will also test the database notification triggers.
