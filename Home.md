@@ -20,6 +20,20 @@ The **systems administrator** will be responsible for creating and initializing 
 
 ### Dependencies
 
+#### Hardware
+
+Our Docker-based solution is (in general) platform agnostic but does require an x86-based system. If using ARM, the component images must be recompiled to support your architecture. 
+
+A reliable internet connection and extensive enough storage to support the database container are also required to deploy this project.
+
+#### Software
+
+While we used Ubuntu Server 22.04 LTS for our deployment, any modern operating system that supports containerization can be used. We recommend using a Linux distribution like Ubuntu or Rocky Linux.
+
+You will also need a working installation of [Docker](https://www.docker.com/) complete with [Docker Compose](https://docs.docker.com/compose/)
+
+Lastly, you will need a reverse proxy service to route incoming web traffic to the appropriate containers. We used [Nginx](https://nginx.org/en/), but we recommend using whatever your organization is most familiar with. 
+
 ## Installation Procedure
 
 ## Post-Installation
