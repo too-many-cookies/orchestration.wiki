@@ -15,6 +15,9 @@ Installation of the project will require each service to be deployed in a separa
 
 ### Deployment Roles
 
+The **systems administrator** will be responsible for creating and initializing the Docker containers and additional services. The **database administrator** will populate the database with data (classes, professors, students, etc.). The **backend developer** will configure environment variables in the Express app in order to communicate with the database. They will also be responsible for testing all API endpoints to ensure functionality. The **front-end developer** will test the individual pages of the React app to ensure proper site functionality. An **RIT ITS employee** will be required to validate all tests. 
+
+
 ### Dependencies
 
 ## Installation Procedure
