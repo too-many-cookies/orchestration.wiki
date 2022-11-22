@@ -226,7 +226,7 @@ If you wish to start attached to the containers, remove the `-d` flag.
 
 ### Connecting the ETL
 
-The remote logging configuration applicable to your Apache server version should be used to write logs into the working directory of the ETL as specified in the [ETL Documentation](https://github.com/too-many-cookies/etl/wiki).
+The remote logging configuration applicable to your Apache server version should be used to write logs into the working directory of the ETL as specified in the [ETL documentation](https://github.com/too-many-cookies/etl/wiki).
 
 As RIT did not provide any information about their configuration, we used Apache 2.4 to model our ETL. It may have to be adapted for other versions or operating systems. :warning: Tread carefully here as exposing logs incorrectly is a security risk.
 
