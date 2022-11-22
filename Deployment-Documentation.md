@@ -26,4 +26,4 @@ Lastly, you will need a reverse proxy service to route incoming web traffic to t
 
 ### Docker installation
 
-A working installation of Docker and Docker compose is required for this deployment. For Ubuntu, follow the steps below. For all other operating systems, excellent installation guides can be found in Docker's official documentation for [Engine](https://docs.docker.com/engine/install/) and [Compose](https://docs.docker.com/compose/install/linux/).
+A working installation of Docker Engine and Compose is required for this deployment. For Ubuntu, follow the steps below. For all other operating systems, excellent installation guides can be found in Docker's official documentation for [Engine](https://docs.docker.com/engine/install/) and [Compose](https://docs.docker.com/compose/install/linux/).
