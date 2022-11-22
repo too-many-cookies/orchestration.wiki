@@ -93,8 +93,6 @@ Adjust the environment variables in each step of the `docker-compose.yml` to you
 Database:
 
 ```yml
-
-```
   db:
     image: ethanrusz/tmc-database:latest
     hostname: db
@@ -104,6 +102,8 @@ Database:
       MYSQL_ROOT_PASSWORD: password
     volumes:
       - data:/var/lib/mysql
+```
+
 ETL:
 
 ```yml
@@ -151,3 +151,52 @@ Front-end:
       - API
 ```
 
+### Configuring reverse proxy
+
+A Docker network will be formed automatically when Compose is started, but an external service must be used to route traffic to the correct pages. We assume RIT has a preferred method of doing this, but we have included some sample [Nginx](https://nginx.org/en/) to demonstrate the routing that we performed and to serve as a starting point for others deploying this system. We also handled our certificates with [Certbot](https://certbot.eff.org/), which has an automated mode for Nginx.
+
+Development front-end:
+
+```nginx
+server {
+        server_name dev.tmcgroup.site
+        listen 80;
+        location / {
+                proxy_pass http://localhost:3000/;
+                proxy_set_header Host $http_host;
+                proxy_set_header X-Real-IP $remote_addr;
+                proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+                client_max_body_size 100M;
+	}
+
+    listen 443 ssl; # managed by Certbot
+    ssl_certificate /etc/letsencrypt/live/dev.tmcgroup.site/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/dev.tmcgroup.site/privkey.pem; # managed by Certbot
+    include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
+
+}
+```
+
+Development API:
+
+```nginx
+server {
+        server_name api.tmcgroup.site
+        listen 80;
+        location / {
+                proxy_pass http://localhost:8080;
+                proxy_set_header Host $http_host;
+                proxy_set_header X-Real-IP $remote_addr;
+                proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+                client_max_body_size 100M;
+        }
+
+    listen 443 ssl; # managed by Certbot
+    ssl_certificate /etc/letsencrypt/live/api.tmcgroup.site/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/api.tmcgroup.site/privkey.pem; # managed by Certbot
+    include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
+
+}
+```
