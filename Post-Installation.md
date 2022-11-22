@@ -1,8 +1,10 @@
-## Post-Installation
+## Testing
 
-### Testing
+## Walkthrough
 
-### Walkthrough and pages
+A section to help new users adopt our system.
+
+### Pages
 
 ![Login Page](https://user-images.githubusercontent.com/35783974/203357245-b6fc1779-9034-4105-af28-7ba9a12e9159.png)
 
@@ -14,8 +16,10 @@ This is the page you land on after logging in, otherwise known as the home page.
 
 ![Home Page part 2](https://user-images.githubusercontent.com/35783974/203357782-edd9962e-771c-4a32-b122-2936c2f9d56b.png)
 
-### Transition
+### Notifications
 
-### Future plans
+## Transition
 
-### Support and feedback
+## Future plans
+
+## Support and feedback
