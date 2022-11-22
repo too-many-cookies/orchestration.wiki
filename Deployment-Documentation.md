@@ -27,3 +27,25 @@ Lastly, you will need a reverse proxy service to route incoming web traffic to t
 ### Docker installation
 
 A working installation of Docker Engine and Compose is required for this deployment. For Ubuntu, follow the steps below. For all other operating systems, excellent installation guides can be found in Docker's official documentation for [Engine](https://docs.docker.com/engine/install/) and [Compose](https://docs.docker.com/compose/install/linux/).
+
+Remove old packages:
+
+```bash
+sudo apt-get remove docker docker-engine docker.io containerd runc
+```
+
+Update the `apt` package index and install packages to allow `apt` to use a repository over HTTPS:
+
+```bash
+sudo apt-get update
+```
+
+```bash
+sudo apt-get install \
+    ca-certificates \
+    curl \
+    gnupg \
+    lsb-release
+```
+
+
