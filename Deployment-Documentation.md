@@ -24,7 +24,7 @@ Lastly, you will need a reverse proxy service to route incoming web traffic to t
 
 ## Installation Procedure
 
-### Docker installation
+### Installing Docker
 
 A working installation of Docker Engine and Compose is required for this deployment. For Ubuntu, follow the steps below. For all other operating systems, excellent installation guides can be found in Docker's official documentation for [Engine](https://docs.docker.com/engine/install/) and [Compose](https://docs.docker.com/compose/install/linux/).
 
@@ -80,7 +80,7 @@ Verify that the Docker Engine installation is successful by running the hello-wo
 sudo docker run hello-world
 ```
 
-### Configure Docker Compose
+### Configuring Docker Compose
 
 Pull the example script using:
 
@@ -88,7 +88,7 @@ Pull the example script using:
 git clone https://github.com/too-many-cookies/orchestration.git
 ```
 
-Adjust the environment variables in each step of the `docker-compose.yml` to your preferences, being sure to pick secure passwords. Each component can be adjusted individually as shown below.
+Adjust the environment variables in each step of the `docker-compose.yml` to your preferences, being sure to pick secure passwords. Each component can be adjusted individually, as shown below. We recommend setting a tagged version after the container name as it is safer than running each container on `latest`.
 
 Database:
 
@@ -151,7 +151,7 @@ Front-end:
       - API
 ```
 
-### Configuring reverse proxy
+### Configure reverse proxy
 
 A Docker network will be formed automatically when Compose is started, but an external service must be used to route traffic to the correct pages. We assume RIT has a preferred method of doing this, but we have included some sample [Nginx](https://nginx.org/en/) to demonstrate the routing that we performed and to serve as a starting point for others deploying this system. We also handled our certificates with [Certbot](https://certbot.eff.org/), which has an automated mode for Nginx.
 
@@ -200,3 +200,44 @@ server {
 
 }
 ```
+
+### Loading the database
+
+An ETL would be developed in an actual deployment to dynamically load the database with current class information from RIT's SIS. Unfortunately, we could not get the information required to perform that operation, so initial loading must be done manually. Tables should be loaded in the following order, and the [database documentation](https://github.com/too-many-cookies/database/wiki) should be used better to understand the contents of each table and schema structure.
+
+1. `semester_info`
+2. `class_info`
+3. `student_info`
+4. `professor_info`
+5. `professor_class_instance`
+6. `student_class_info`
+
+All other tables are loaded automatically via ETL operations or database triggers and need not be altered manually.
+
+### Starting the services
+
+The full set of services can be brought up using one command:
+
+```bash
+docker compose up -d
+```
+
+If you wish to start attached to the containers, remove the `-d` flag.
+
+### Stopping all services
+
+All containers can be brought down with:
+
+```bash
+docker compose down
+```
+
+Which will leave the persistent data volume intact for the next run.
+
+### Testing tools
+
+If you wish to test the `logs` table before an ETL run we have created a tool to generate dummy student login information. It is hosted with Streamlit and available [here](https://tmc-log-writer.streamlit.app/#log-generator)
+
+![image](https://user-images.githubusercontent.com/35783974/203384839-992a1a09-647d-482a-b129-7591dd09142e.png)
+
+Importing logs this way will also test the database notification triggers.
