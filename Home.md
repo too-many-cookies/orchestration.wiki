@@ -9,4 +9,5 @@ The application consists of several services that will work in tandem:
 
 Installation of the project will require each service to be deployed in a separate Docker container using Docker Compose as described in [installation procedure](https://github.com/too-many-cookies/orchestration/wiki/Deployment-Documentation#installation-procedure).
 
+![](https://cdn.discordapp.com/attachments/350739029232451596/1044645796924117063/image.png)
 
