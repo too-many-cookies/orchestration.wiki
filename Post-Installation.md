@@ -1,5 +1,52 @@
 ## Testing
 
+The following functionalities should be tested after installation to ensure proper functionality.
+
+###
+ API
+All endpoints on the API should be tested to ensure that proper data is being returned. A detailed list of all endpoints can be found at our [API wiki](https://github.com/too-many-cookies/api/wiki/Endpoints).
+
+### Login
+
+The user login process should be tested to ensure that users can access the application. Both regular users and admin users should be tested. Once the user is logged in, the Log Out button should also be tested.
+
+### Links
+
+All navigation links should be tested to ensure they link to the correct pages. Nonadmin users should test the following links:
+
+- Home
+- Classes
+- Individual Class pages
+- Activity Log
+- Feedback
+
+Admin users should test the following links:
+
+- Home
+- Individual Class pages
+- Activity Log
+- Feedback
+
+### Pages
+
+Each page shall be looked over to ensure that student login data is being displayed properly and accurately. For each page, ensure that all graphs and tables are functioning correctly. Functions that may be tested are as follows:
+
+- Sort tables by column
+- Dynamically adjust which classes are shown on the classes graph on the classes page
+- User notifications
+
+### Feedback
+
+The feedback functionality should be tested to ensure that feedback can be passed from users to admins. The tester should log in as a nonadmin user and submit feedback from the feedback page. Then they should log in as an admin user and check to see if the feedback has been properly submitted.
+
+### Testing tools
+
+If you wish to test the `logs` table before an ETL run we have created a tool to generate dummy student login information. It is hosted with Streamlit and available [here](https://tmc-log-writer.streamlit.app/#log-generator)
+
+![image](https://user-images.githubusercontent.com/35783974/203384839-992a1a09-647d-482a-b129-7591dd09142e.png)
+
+Importing logs this way will also test the database notification triggers.
+
 ## Walkthrough
 
 A section to help new users adopt our system.
