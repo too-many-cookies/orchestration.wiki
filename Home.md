@@ -7,6 +7,6 @@ The application consists of several services that will work in tandem:
 - MySql Database
 - Go ETL
 
-Installation of the project will require each service to be deployed in a separate Docker container using Docker Compose as described in [installation procedure](https://github.com/too-many-cookies/orchestration/wiki/Home/_edit#installation-procedure).
+Installation of the project will require each service to be deployed in a separate Docker container using Docker Compose as described in [installation procedure](https://github.com/too-many-cookies/orchestration/wiki/Deployment-Documentation#installation-procedure).
 
 
