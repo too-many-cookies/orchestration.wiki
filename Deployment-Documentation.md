@@ -1,5 +1,3 @@
-# Deployment Documentation
-
 ## Requirements
 
 The tools and people you'll need to get started.
